@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("VITE_NEON_DB_URL")
+}
+
+model Order {
+  id              BigInt           @id
+  order_code      String?
+  customer        String?
+  service         String?
+  status          String?
+  total           Int?
+  created_at      DateTime?        @db.Timestamptz(6)
+  notes           String?
+  taskAssignments TaskAssignment[]
+
+  @@map("orders")
+}
+
+model Employee {
+  id              String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nama            String
+  email           String           @unique
+  role            String
+  skill           String
+  nomor_hp        String
+  foto_profil     String?
+  status_kerja    String           @default("Available") // Available, Busy, On Leave
+  created_at      DateTime         @default(now()) @db.Timestamptz(6)
+  taskAssignments TaskAssignment[]
+
+  @@map("employees")
+}
+
+model TaskAssignment {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  employeeId  String   @db.Uuid
+  orderId     BigInt
+  taskName    String
+  status      String   @default("Pending") // Pending, On Progress, Revision, Completed
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  employee    Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("task_assignments")
+}
+
+model customers {
+  id         BigInt    @id
+  name       String?
+  email      String?
+  company    String?
+  phone      String?
+  created_at DateTime? @db.Timestamptz(6)
+}
+
+model logistics_resources {
+  id            String    @id @db.Uuid
+  resource_name String?
+  assigned_to   String?
+  status        String?
+  usage         Int?
+  health        String?
+  created_at    DateTime? @db.Timestamptz(6)
+}
+
+model planning_resources {
+  id             String    @id @db.Uuid
+  need_name      String?
+  priority       String?
+  target_date    DateTime? @db.Timestamptz(6)
+  estimated_cost Int?
+  status         String?
+  reason         String?
+  created_at     DateTime? @db.Timestamptz(6)
+}
+
+model procurements {
+  id            String    @id @db.Uuid
+  item_name     String?
+  vendor        String?
+  cost          Int?
+  purchase_date DateTime? @db.Timestamptz(6)
+  expired_date  DateTime? @db.Timestamptz(6)
+  status        String?
+  created_at    DateTime? @db.Timestamptz(6)
+}
+
+model service_resources {
+  id            String    @id @db.Uuid
+  service_id    String?
+  resource_name String?
+  type          String?
+  provider      String?
+  cost          Int?
+  status        String?
+  created_at    DateTime? @db.Timestamptz(6)
+}
+
+model services {
+  id                String    @id @db.Uuid
+  name              String?
+  category          String?
+  price             String?
+  duration          String?
+  short_description String?
+  long_description  String?
+  created_at        DateTime? @db.Timestamptz(6)
+  slug              String?
+  image_path        String?
+}
+
+model users {
+  id         String    @id @db.Uuid
+  email      String?
+  password   String?
+  role       String?
+  created_at DateTime? @db.Timestamptz(6)
+}
