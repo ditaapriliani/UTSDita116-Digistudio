@@ -15,13 +15,6 @@ Digistudio adalah sebuah platform manajemen layanan *digital agency* komprehensi
 - **Sistem Sinkronisasi (Order Management):** CRUD pesanan yang terintegrasi secara asinkron (langsung) ke *database backend* (*Supabase*).
 - **Pengelolaan Status Dinamis:** Admin dapat dengan mudah mengubah status layanan dari *Pending*, *In Progress*, *Completed*, hingga *Cancelled*.
 
-## 🛠️ Tech Stack & Ekosistem
-- **Core Framework:** React.js, TypeScript, Vite
-- **Styling Architecture:** Tailwind CSS, shadcn/ui
-- **Visuals & Charting:** Lucide React, Recharts
-- **State & Database:** Supabase (PostgreSQL), Firebase Auth
-- **Routing:** React Router DOM
-
 ---
 
 ## 💎 Akurasi User-Friendly (Tingkat Aksesibilitas & UI/UX)
